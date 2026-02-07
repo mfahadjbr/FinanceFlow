@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Exact Stitch Login & Landing Page Palette */
+  --background: #0A0E0B;
+  /* background-dark (Deep Forest Black) */
+  --surface: #122017;
+  /* surface-dark */
+  --card-dark: #111613;
+  /* separate card color from landing page */
+
+  /* Input Fields */
+  --input-bg: #1c3123;
+  --input-border: #376247;
+
+  /* Borders */
+  --border-dark: #274532;
+
+  /* Text Colors */
+  --primary-text: #FFFFFF;
+  --secondary-text: #94A3B8;
+  /* accent-sage */
+
+  /* Brand Colors */
+  --primary: #22C55E;
+  /* Green 500 */
+  --primary-hover: #16A34A;
+  /* Green 600 */
+
+  /* Status Colors */
+  --success: #22C55E;
+  --danger: #EF4444;
+  --warning: #F59E0B;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-card-dark: var(--card-dark);
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
+  --color-border-dark: var(--border-dark);
+  --color-primary-text: var(--primary-text);
+  --color-secondary-text: var(--secondary-text);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+
+  --font-display: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Global Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--primary-text);
+  font-family: var(--font-mono), monospace;
+  /* Default per user request */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Utility Classes from User's HTML */
+.glass-card {
+  background: rgba(18, 32, 23, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #122017;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #274532;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #22C55E;
 }
